@@ -55,6 +55,11 @@ def main(argv):
     folder.mkdir(parents=True, exist_ok=True)
     target = folder / "entry.txt"
     target.write_text(line, encoding="utf-8", newline="")
+    # Read it back: the grader keeps only what the file actually holds,
+    # so a write that silently landed wrong must fail loudly here.
+    if target.read_text(encoding="utf-8") != line:
+        print("entry.txt does not match the approved line", file=sys.stderr)
+        return 1
     print(f"saved {len(line)} characters to {target}")
     return 0
 
